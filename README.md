@@ -2,7 +2,7 @@
 
 A Windows desktop application that replaces the paper workflow of a land surveying and documentation office — parties, land plots, contracts, sketches, installments, treasury and a physical-style document archive — with a single offline system on the office PC.
 
-![Dashboard](screenshots/02-dashboard.jpg)
+![Dashboard](02-dashboard.jpg)
 
 ---
 
@@ -21,7 +21,7 @@ This project turns that workflow into one system that mirrors how the office act
 
 | Parties | Land plots |
 | --- | --- |
-| ![Parties](screenshots/03-parties-list.jpg) | ![Lands](screenshots/05-lands-list.jpg) |
+| ![Parties](03-parties-list.jpg) | ![Lands](05-lands-list.jpg) |
 
 ### Contracts and sketches
 - Contracts are assembled from a clause library, so standard wording is reused instead of retyped.
@@ -30,7 +30,7 @@ This project turns that workflow into one system that mirrors how the office act
 
 | Contract editor | Printed template | Generated sketch |
 | --- | --- | --- |
-| ![Contract editor](screenshots/07-contract-editor.jpg) | ![Template](screenshots/08-contract-template.jpg) | ![Sketch](screenshots/09-plot-sketch.jpg) |
+| ![Contract editor](07-contract-editor.jpg) | ![Template](08-contract-template.jpg) | ![Sketch](09-plot-sketch.jpg) |
 
 ### Installments and treasury
 - Installment schedules generated from the contract, tracking what is paid, what is due and what is overdue.
@@ -38,14 +38,14 @@ This project turns that workflow into one system that mirrors how the office act
 
 | Installment schedule | Custody receipt | Printed receipt |
 | --- | --- | --- |
-| ![Installments](screenshots/10-installment-schedule.jpg) | ![Custody](screenshots/11-custody-receipt.jpg) | ![Printed](screenshots/13-printed-receipt.jpg) |
+| ![Installments](10-installment-schedule.jpg) | ![Custody](11-custody-receipt.jpg) | ![Printed](13-printed-receipt.jpg) |
 
 ### Archive with physical locations
 The archive mirrors the office cabinets instead of hiding documents in a flat list: every file has a number, a name and a place (cabinet and shelf), and the papers inside are numbered from 1 within that file. Searching answers the question the way the office asks it — "file 2, paper 5, cabinet 1, shelf 3". Documents and photos can be attached to contracts or parties, and a separate register tracks measurements.
 
 | Archive | Measurements |
 | --- | --- |
-| ![Archive](screenshots/14-archive-and-documents.jpg) | ![Measurements](screenshots/15-measurements-register.jpg) |
+| ![Archive](14-archive-and-documents.jpg) | ![Measurements](15-measurements-register.jpg) |
 
 ### Users, permissions and setup
 - A main account created on first run manages the other accounts, each with its own permissions (view, add, edit, export PDF).
@@ -53,7 +53,7 @@ The archive mirrors the office cabinets instead of hiding documents in a flat li
 
 | Users and permissions | First-run setup |
 | --- | --- |
-| ![Users](screenshots/16-users-and-permissions.jpg) | ![Setup](screenshots/17-first-run-setup.jpg) |
+| ![Users](16-users-and-permissions.jpg) | ![Setup](17-first-run-setup.jpg) |
 
 ## Stack
 
@@ -78,41 +78,9 @@ The archive mirrors the office cabinets instead of hiding documents in a flat li
 
 | | |
 | --- | --- |
-| ![Login](screenshots/01-login.jpg) | ![Party details](screenshots/04-party-details.jpg) |
-| ![Edit plot](screenshots/06-edit-land-plot.jpg) | ![Payment receipt](screenshots/12-payment-receipt.jpg) |
+| ![Login](01-login.jpg) | ![Party details](04-party-details.jpg) |
+| ![Edit plot](06-edit-land-plot.jpg) | ![Payment receipt](12-payment-receipt.jpg) |
 
 ## Status
 
 The application is in daily use in the office. Data lives in a local database file, with backup and restore built in.
-
----
-
-# Makkah Charity Foundation — Beneficiary Management System
-
-A second desktop system, built for a charity foundation: managing beneficiaries, users and permissions, an interactive dashboard, and Excel/PDF reporting in a fully Arabic right-to-left interface.
-
-## What it does
-
-- **Beneficiary management** — a record for every beneficiary with their case data, searchable and filterable.
-- **Users and permissions** — login with role-based permissions for each staff account.
-- **Interactive dashboard** — live indicators and breakdowns of cases and distribution.
-- **Excel and PDF export** — reports exported to Excel, and printable PDF reports.
-- **Arabic RTL interface** with two themes.
-
-## Stack
-
-| Layer | Technology |
-| --- | --- |
-| Language | C# 12 |
-| UI | WPF, MVVM |
-| Runtime | .NET 8 |
-| Data | EF Core 8 with SQLite |
-| Architecture | Clean Architecture (domain / application / infrastructure / presentation) |
-| Export | ClosedXML (Excel), QuestPDF (PDF) |
-| Platform | Windows desktop, offline |
-
-## Engineering notes
-
-- **Clean Architecture** kept the domain and use cases independent of the UI and the database, which made the reporting and permission logic testable on its own.
-- **Reporting was a first-class feature, not an afterthought:** Excel exports and PDF reports share the same query layer as the dashboard, so a number on screen and the same number on paper cannot disagree.
-- **RTL by design.** Arabic layout, fonts and print output were handled from the start rather than patched in later.
